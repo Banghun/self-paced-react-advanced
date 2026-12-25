@@ -5,14 +5,22 @@ import RestaurantList from './components/RestaurantList';
 import RestaurantDetailModal from './components/RestaurantDetailModal';
 import AddRestaurantModal from './components/AddRestaurantModal';
 import CustomPointer from './components/CustomPointer';
+import { useRestaurants } from './hooks/useRestaurants';
 import { useRestaurantStore } from './store/useRestaurantStore';
 
 function App() {
-  const selectedRestaurant = useRestaurantStore((s) => s.selectedRestaurant);
+  const { data: restaurants } = useRestaurants();
+  const selectedRestaurantId = useRestaurantStore(
+    (s) => s.selectedRestaurantId,
+  );
   const clearSelectedRestaurant = useRestaurantStore(
     (s) => s.clearSelectedRestaurant,
   );
   const isAddModalOpen = useRestaurantStore((s) => s.isAddModalOpen);
+
+  const selectedRestaurant = restaurants?.find(
+    (restaurant) => restaurant.id === selectedRestaurantId,
+  );
 
   return (
     <>

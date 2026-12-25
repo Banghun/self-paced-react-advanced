@@ -27,7 +27,7 @@ function RestaurantList() {
             key={restaurant.id}
             role="button"
             tabIndex={0}
-            onClick={() => selectRestaurant(restaurant)}
+            onClick={() => selectRestaurant(restaurant.id)}
           >
             <CategoryIconWrapper>
               <CategoryIcon
