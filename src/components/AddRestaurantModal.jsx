@@ -9,7 +9,11 @@ import { useRestaurantStore } from '../store/useRestaurantStore';
 
 function AddRestaurantModal() {
   const closeAddModal = useRestaurantStore((s) => s.closeAddModal);
-  const { mutate: addRestaurant, isError } = useAddRestaurant();
+  const {
+    mutate: addRestaurant,
+    isPending,
+    isError,
+  } = useAddRestaurant();
 
   const [category, setCategory] = useState('');
   const [name, setName] = useState('');
@@ -81,7 +85,9 @@ function AddRestaurantModal() {
         )}
 
         <ButtonContainer>
-          <PrimaryButton type="submit">추가하기</PrimaryButton>
+          <PrimaryButton type="submit" disabled={isPending}>
+            {isPending ? '추가하는 중...' : '추가하기'}
+          </PrimaryButton>
         </ButtonContainer>
       </form>
     </Modal>
