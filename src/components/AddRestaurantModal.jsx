@@ -4,33 +4,24 @@ import Modal from './Modal';
 import { ButtonContainer, PrimaryButton } from './Button';
 import { CATEGORIES } from '../constants/categories';
 import { textCaption } from '../styles/typography';
+import { useAddRestaurant } from '../hooks/useAddRestaurant';
 import { useRestaurantStore } from '../store/useRestaurantStore';
 
-function AddRestaurantModal({ onAddRestaurant }) {
+function AddRestaurantModal() {
   const closeAddModal = useRestaurantStore((s) => s.closeAddModal);
+  const { mutate: addRestaurant, isError } = useAddRestaurant();
 
   const [category, setCategory] = useState('');
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
 
-    try {
-      await onAddRestaurant({
-        id: Date.now(),
-        category,
-        name,
-        description,
-      });
-      closeAddModal();
-    } catch (error) {
-      console.error('Error adding restaurant:', error);
-      setErrorMessage(
-        '음식점을 추가하지 못했습니다. 잠시 후 다시 시도해 주세요.',
-      );
-    }
+    addRestaurant(
+      { id: Date.now(), category, name, description },
+      { onSuccess: closeAddModal },
+    );
   };
 
   return (
@@ -83,7 +74,11 @@ function AddRestaurantModal({ onAddRestaurant }) {
           <HelpText>메뉴 등 추가 정보를 입력해 주세요.</HelpText>
         </FormItem>
 
-        {errorMessage && <ErrorText>{errorMessage}</ErrorText>}
+        {isError && (
+          <ErrorText>
+            음식점을 추가하지 못했습니다. 잠시 후 다시 시도해 주세요.
+          </ErrorText>
+        )}
 
         <ButtonContainer>
           <PrimaryButton type="submit">추가하기</PrimaryButton>

@@ -9,7 +9,7 @@ import { useRestaurantStore } from './store/useRestaurantStore';
 import { useRestaurants } from './hooks/useRestaurants';
 
 function App() {
-  const { restaurants, isLoading, error, addRestaurant } = useRestaurants();
+  const { data: restaurants, isPending, error } = useRestaurants();
   const selectedRestaurant = useRestaurantStore((s) => s.selectedRestaurant);
   const clearSelectedRestaurant = useRestaurantStore(
     (s) => s.clearSelectedRestaurant,
@@ -24,7 +24,7 @@ function App() {
         <CategoryFilter />
         <RestaurantList
           restaurants={restaurants}
-          isLoading={isLoading}
+          isLoading={isPending}
           error={error}
         />
       </main>
@@ -35,9 +35,7 @@ function App() {
             onClose={clearSelectedRestaurant}
           />
         )}
-        {isAddModalOpen && (
-          <AddRestaurantModal onAddRestaurant={addRestaurant} />
-        )}
+        {isAddModalOpen && <AddRestaurantModal />}
       </aside>
     </>
   );
