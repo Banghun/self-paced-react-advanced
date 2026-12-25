@@ -5,12 +5,27 @@ import { useRestaurantStore } from '../store/useRestaurantStore';
 import { textBody, textSubtitle } from '../styles/typography';
 
 function RestaurantList() {
-  const { data: restaurants, isPending, isError } = useRestaurants();
+  const {
+    data: restaurants,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useRestaurants();
   const selectedCategory = useRestaurantStore((s) => s.selectedCategory);
   const selectRestaurant = useRestaurantStore((s) => s.selectRestaurant);
 
   if (isPending) return <StatusText>불러오는 중...</StatusText>;
-  if (isError) return <StatusText>음식점 목록을 불러오지 못했습니다.</StatusText>;
+  // 이미 받아둔 목록이 있으면 갱신에 실패해도 목록을 계속 보여준다
+  if (isLoadingError) {
+    return (
+      <StatusText>
+        음식점 목록을 불러오지 못했습니다.{' '}
+        <button type="button" onClick={() => refetch()}>
+          다시 시도
+        </button>
+      </StatusText>
+    );
+  }
 
   const filteredRestaurants =
     selectedCategory === ALL_CATEGORY
