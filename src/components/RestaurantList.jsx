@@ -1,14 +1,16 @@
 import styled from 'styled-components';
 import { ALL_CATEGORY, CATEGORY_ICONS } from '../constants/categories';
+import { useRestaurants } from '../hooks/useRestaurants';
 import { useRestaurantStore } from '../store/useRestaurantStore';
 import { textBody, textSubtitle } from '../styles/typography';
 
-function RestaurantList({ restaurants, isLoading, error }) {
+function RestaurantList() {
+  const { data: restaurants, isPending, isError } = useRestaurants();
   const selectedCategory = useRestaurantStore((s) => s.selectedCategory);
   const selectRestaurant = useRestaurantStore((s) => s.selectRestaurant);
 
-  if (isLoading) return <StatusText>불러오는 중...</StatusText>;
-  if (error) return <StatusText>음식점 목록을 불러오지 못했습니다.</StatusText>;
+  if (isPending) return <StatusText>불러오는 중...</StatusText>;
+  if (isError) return <StatusText>음식점 목록을 불러오지 못했습니다.</StatusText>;
 
   const filteredRestaurants =
     selectedCategory === ALL_CATEGORY

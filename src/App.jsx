@@ -6,10 +6,8 @@ import RestaurantDetailModal from './components/RestaurantDetailModal';
 import AddRestaurantModal from './components/AddRestaurantModal';
 import CustomPointer from './components/CustomPointer';
 import { useRestaurantStore } from './store/useRestaurantStore';
-import { useRestaurants } from './hooks/useRestaurants';
 
 function App() {
-  const { data: restaurants, isPending, error } = useRestaurants();
   const selectedRestaurant = useRestaurantStore((s) => s.selectedRestaurant);
   const clearSelectedRestaurant = useRestaurantStore(
     (s) => s.clearSelectedRestaurant,
@@ -22,11 +20,7 @@ function App() {
       <Header />
       <main>
         <CategoryFilter />
-        <RestaurantList
-          restaurants={restaurants}
-          isLoading={isPending}
-          error={error}
-        />
+        <RestaurantList />
       </main>
       <aside>
         {selectedRestaurant && (
