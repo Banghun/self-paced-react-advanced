@@ -1,35 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getRestaurants, postRestaurant } from '../api/restaurants';
+import { RESTAURANTS_QUERY_KEY } from '../constants/queryKeys';
 
 export function useRestaurants() {
-  const [restaurants, setRestaurants] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const queryClient = useQueryClient();
+  const {
+    data: restaurants,
+    isPending: isLoading,
+    error,
+  } = useQuery({
+    queryKey: RESTAURANTS_QUERY_KEY,
+    queryFn: getRestaurants,
+  });
 
-  const fetchRestaurants = useCallback(async () => {
-    try {
-      setError(null);
-      const data = await getRestaurants();
-      setRestaurants(data);
-    } catch (e) {
-      console.error('Error fetching restaurants:', e);
-      setError(e);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchRestaurants();
-  }, [fetchRestaurants]);
-
-  const addRestaurant = useCallback(
-    async (newRestaurant) => {
-      await postRestaurant(newRestaurant);
-      await fetchRestaurants();
-    },
-    [fetchRestaurants],
-  );
+  const addRestaurant = async (newRestaurant) => {
+    await postRestaurant(newRestaurant);
+    await queryClient.invalidateQueries({ queryKey: RESTAURANTS_QUERY_KEY });
+  };
 
   return { restaurants, isLoading, error, addRestaurant };
 }
