@@ -23,7 +23,7 @@ function AddRestaurantModal() {
     event.preventDefault();
 
     addRestaurant(
-      { id: Date.now(), category, name, description },
+      { category, name, description },
       { onSuccess: closeAddModal },
     );
   };
