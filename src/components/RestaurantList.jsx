@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { ALL_CATEGORY, CATEGORY_ICONS } from '../constants/categories';
+import { PrimaryButton } from './Button';
 import { useRestaurants } from '../hooks/useRestaurants';
 import { useRestaurantStore } from '../store/useRestaurantStore';
 import { textBody, textSubtitle } from '../styles/typography';
@@ -18,12 +19,12 @@ function RestaurantList() {
   // 이미 받아둔 목록이 있으면 갱신에 실패해도 목록을 계속 보여준다
   if (isLoadingError) {
     return (
-      <StatusText>
-        음식점 목록을 불러오지 못했습니다.{' '}
-        <button type="button" onClick={() => refetch()}>
+      <ErrorContainer>
+        <ErrorText>음식점 목록을 불러오지 못했습니다.</ErrorText>
+        <PrimaryButton type="button" onClick={() => refetch()}>
           다시 시도
-        </button>
-      </StatusText>
+        </PrimaryButton>
+      </ErrorContainer>
     );
   }
 
@@ -64,6 +65,15 @@ function RestaurantList() {
 const StatusText = styled.p`
   ${textBody}
   padding: 16px;
+`;
+
+const ErrorContainer = styled.div`
+  padding: 16px;
+`;
+
+const ErrorText = styled.p`
+  ${textBody}
+  margin-bottom: 16px;
 `;
 
 const ListContainer = styled.section`
