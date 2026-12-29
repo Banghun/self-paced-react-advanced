@@ -3,13 +3,14 @@ import { ALL_CATEGORY, CATEGORY_ICONS } from '../constants/categories';
 import { PrimaryButton } from './Button';
 import { useRestaurants } from '../hooks/useRestaurants';
 import { useRestaurantStore } from '../store/useRestaurantStore';
-import { textBody, textSubtitle } from '../styles/typography';
+import { textBody, textCaption, textSubtitle } from '../styles/typography';
 
 function RestaurantList() {
   const {
     data: restaurants,
     isPending,
     isLoadingError,
+    isRefetchError,
     refetch,
   } = useRestaurants();
   const selectedCategory = useRestaurantStore((s) => s.selectedCategory);
@@ -37,6 +38,9 @@ function RestaurantList() {
 
   return (
     <ListContainer>
+      {isRefetchError && (
+        <RefetchErrorText>최신 목록을 불러오지 못했어요.</RefetchErrorText>
+      )}
       <ul>
         {filteredRestaurants.map((restaurant) => (
           <Item
@@ -74,6 +78,11 @@ const ErrorContainer = styled.div`
 const ErrorText = styled.p`
   ${textBody}
   margin-bottom: 16px;
+`;
+
+const RefetchErrorText = styled.p`
+  ${textCaption}
+  color: var(--primary-color);
 `;
 
 const ListContainer = styled.section`
