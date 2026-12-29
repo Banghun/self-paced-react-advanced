@@ -11,7 +11,7 @@ const HideDefaultCursor = createGlobalStyle`
 `;
 
 const CLICKABLE_SELECTOR =
-  'a, button, select, input, textarea, label, [role="button"]';
+  'a, button:not(:disabled), select, input, textarea, label, [role="button"]';
 
 function CustomPointer() {
   const pointerRef = useRef(null);
