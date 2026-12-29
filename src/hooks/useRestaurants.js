@@ -13,3 +13,14 @@ export function useRestaurants() {
     refetchInterval: ONE_MINUTE,
   });
 }
+
+export function useRestaurant(id) {
+  return useQuery({
+    queryKey: RESTAURANTS_QUERY_KEY,
+    queryFn: getRestaurants,
+    // 캐시에 있는 목록에서 필요한 음식점 하나만 골라 쓴다
+    select: (restaurants) =>
+      restaurants.find((restaurant) => restaurant.id === id),
+    staleTime: ONE_MINUTE,
+  });
+}
